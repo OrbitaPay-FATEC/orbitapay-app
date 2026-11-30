@@ -1,17 +1,31 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npx setup-skia-web && npx expo export --platform web",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/:caminho*", "destination": "https://orbitapay-gateway.onrender.com/api/:caminho*" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/:caminho*",
+      "destination": "https://orbitapay-gateway.onrender.com/api/:caminho*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/_expo/static/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

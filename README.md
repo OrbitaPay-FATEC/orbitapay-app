@@ -14,3 +14,18 @@ O app fala somente com o **gateway** (`orbitapay-gateway`).
 npm install
 EXPO_PUBLIC_API_URL=http://localhost:9000 npm run web   # gateway local
 ```
+
+## Deploy
+
+Tudo está em [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml):
+
+```
+push / pull request ─► testes (npm ci + typecheck)
+push na main        ─► testes ─► vercel build ─► Vercel publica em produção
+```
+
+- Produção: https://orbitapay-zeta.vercel.app
+- Secret `VERCEL_TOKEN` no environment `producao` (Vercel → *Account Settings* → *Tokens*)
+- Variables `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` (IDs do time e do projeto na Vercel)
+- Voltar versão: Vercel → *Deployments* → deploy anterior → *Instant Rollback*
+
