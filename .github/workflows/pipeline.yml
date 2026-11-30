@@ -34,5 +34,9 @@ jobs:
       - uses: actions/checkout@v5
       - run: npm install --global vercel@latest
       - run: vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+      - name: Endereço da API no site (o /api é repassado ao gateway pelo vercel.json)
+        run: |
+          sed -i '/^EXPO_PUBLIC_API_URL=/d' .vercel/.env.production.local
+          echo 'EXPO_PUBLIC_API_URL="/"' >> .vercel/.env.production.local
       - run: vercel build --prod --token=$VERCEL_TOKEN
       - run: vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN

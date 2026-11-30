@@ -32,6 +32,7 @@ export function MercadoProvider({ children }: { children: ReactNode }) {
   const atualizarMercado = useCallback(async () => {
     try {
       const ativos = await api.ativos.listar();
+      if (!Array.isArray(ativos)) return;
       setAgora(Date.now());
       setAcoes(atuais => {
         const anteriores = Object.fromEntries(atuais.map(x => [x.ticker, x]));
