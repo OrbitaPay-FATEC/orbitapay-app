@@ -1,0 +1,2 @@
+OrbitaPay app - publicado pela esteira (GitHub Actions -> Vercel)
+teste de deploy: 29/11/2026 22:08
