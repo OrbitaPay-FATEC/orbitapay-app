@@ -49,7 +49,7 @@ export default function Inicio() {
           <Saldo value={u.balance} id={u.id} hide={hide} />
           <View style={{ flexDirection: 'row', borderTopWidth: 1, borderTopColor: C.divider, paddingTop: 12, gap: 12 }}>
             <View style={{ flex: 1 }}><T style={{ fontSize: 11, color: C.n700 }}>Carteira de ações</T><T h num style={{ fontSize: 18 }}>{hide ? 'R$ ••••' : brl(pv)}</T></View>
-            <View style={{ flex: 1 }}><T style={{ fontSize: 11, color: C.n700 }}>Patrimônio total</T><T h num style={{ fontSize: 18 }}>{hide ? 'R$ ••••' : brl(pv + u.balance)}</T></View>
+            <View style={{ flex: 1 }}><T style={{ fontSize: 11, color: C.n700 }}>Valor total</T><T h num style={{ fontSize: 18 }}>{hide ? 'R$ ••••' : brl(pv + u.balance)}</T></View>
           </View>
         </Blueprint>
 
